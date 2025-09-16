@@ -1,0 +1,39 @@
+pessoas = []
+
+
+while True:
+    nome = input('Informe seu nome:')
+    peso = float(input('Informe seu peso:'))
+    idade = int(input('Informe sua idade:'))
+    altura= float(input('informe sua altura:'))
+    
+    imc = peso / (altura * altura)
+
+    if imc < 16:
+        classificacao = 'Baixo peso Grau I'
+    elif imc < 16.99:
+        classificacao = 'Baixo peso Grau II'
+    elif imc < 18.49:
+        classificacao = 'Baixo peso Grau III'
+    elif imc < 24.99:
+        classificacao = 'Peso adequado'
+    elif imc < 29.99:
+        classificacao = 'Sobrepeso'
+    elif imc < 34.99:
+        classificacao = 'Obesidade grau I'
+    elif imc < 39.99:
+        classificacao = 'Obesidade grau II'
+    else:
+        classificacao = 'Obesidade grau III'
+    
+    pessoas.append([nome, peso, idade, altura, imc, classificacao])
+
+    continuar = input("deseja cadastrar mais uma pessoa? (s/n)")
+    if continuar == 'n':
+        break
+print(" ")
+print("=====LISTA DE PESSOAS=====")
+for pessoa in pessoas:
+    print("=============================================")
+    print("Nome: " + pessoa[0] + " - "  + str(pessoa[1]) + " Kg " + str(pessoa[2]) + " anos - ")
+    print(str(pessoa[3]) + " m - IMC: " + str(pessoa[4]) + " Classificação: " + pessoa[5])
